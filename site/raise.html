@@ -116,10 +116,11 @@ ul.plain { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column
 .shots figcaption { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
 .shots b { position: absolute; left: 6px; bottom: 5px; color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
 
-/* Photo Box 3D model (white, gloss), drawn in /photo-box-3d */
-.model { margin: 6px 0 0; display: flex; flex-direction: column; gap: 6px; }
-.model iframe { display: block; width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
-.model figcaption { font-size: 14px; color: var(--muted); }
+/* 3D concept models side by side (/photo-booth-3d and /photo-box-3d, as on the homepage: ?still = turns only when dragged) */
+.models { margin: 6px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.model { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.model iframe { display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
+.models .hint { grid-column: 1 / -1; margin: -6px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
 
 /* Key numbers */
 .facts { margin: 8px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 10px; }
@@ -171,6 +172,7 @@ table.spec td:first-child { font-weight: 600; white-space: nowrap; width: 1%; }
 .timeline li:nth-child(2) .dot { background: var(--mustard); color: var(--ink); }
 .timeline li:nth-child(3) .dot { background: var(--teal); }
 .timeline li:nth-child(4) .dot { background: var(--brown); }
+.timeline li:nth-child(5) .dot { background: var(--orange); }
 .timeline .when { font-size: 14px; font-weight: 600; color: var(--muted); }
 
 /* Contact */
@@ -185,6 +187,7 @@ footer .wrap { padding-block: 24px 40px; font-size: 14px; color: var(--muted); }
   main > section { padding-block: 30px; }
   h2 { font-size: 24px; }
   .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .models { grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: 1fr; }
   .facts div + div { border-left: 0; border-top: 1px solid var(--line); }
   .facts.deal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -224,16 +227,16 @@ footer .wrap { padding-block: 24px 40px; font-size: 14px; color: var(--muted); }
     <p>We rent out photo booths and boxes with instant AI photo edits for weddings, birthdays and other events: guests pick a theme, take a photo and leave with an AI-edited print. We are raising $20,000 on Backable ($30,000 cap) to build one Photo Booth and two Photo Boxes and run our first event season in Croatia.</p>
     <p>We will launch the pilot in Croatia in Q1 2027, with the goal of breaking even by the end of the quarter, by covering roughly 10 weddings and 50 birthday parties.</p>
     <p>Full target for 2027 is 250 birthdays, 80 weddings, and 4 business conferences, summing up to roughly $94,000 revenue.</p>
-    <p>If all goes as planned in H1, we intend to reinvest capital from the revenue or raise a followup round of up to $150k to scale the business region-wide and increase above mentioned targets by x2 - x10, depending on the market interest.</p>
-    <p><b>Where we are today:</b> the website <a href="/">slikai.me</a> is live in Croatian and English, the brand is ready, our 𝕏, Instagram and TikTok accounts are set up, and we are members of Superteam Balkan.</p>
+    <p>With everything going as planned in H1, we intend to reinvest capital from the revenue or raise a follow-up round of up to $150k to scale the business region-wide and increase above mentioned targets by x2 - x10, depending on the market interest.</p>
+    <p><b>Traction so far:</b> about $15,000 pre-committed by 40 backers (as of December 2026), and 2 weddings already booked for summer 2027.</p>
   </section>
 
   <section id="team">
     <h2>Team</h2>
     <p>We are two brothers from Metković (Croatia), with operations and scaling experience.</p>
     <ul class="plain">
-      <li><b>Mate Volarević</b>, cofounder · <a href="https://x.com/volarevicmate" target="_blank" rel="noopener">@volarevicmate</a><br>Took over a family business and scaled revenue 3x within a year, to $250k. Familiar with crypto and the financial side of running a business.</li>
-      <li><b>Ante Volarević</b>, cofounder · <a href="https://x.com/Ante_Volarevic" target="_blank" rel="noopener">@Ante_Volarevic</a><br>Logistics Manager at Musgrave MRPI, Ireland's largest private employer.</li>
+      <li><b>Mate Volarević</b>, co-founder, full-time · <a href="https://x.com/volarevicmate" target="_blank" rel="noopener">@volarevicmate</a><br>Took over a family business and scaled revenue 3x within a year, to $250k. Built 40 PCs and other hardware. Challenger in League of Legends.</li>
+      <li><b>Ante Volarević</b>, co-founder, part-time, then full-time · <a href="https://x.com/Ante_Volarevic" target="_blank" rel="noopener">@Ante_Volarevic</a><br>Logistics Manager at Musgrave MRPI, Ireland's largest private employer. Handoff in Q1 2027 to join Slikai full-time, running logistics and the legal side of the business.</li>
     </ul>
   </section>
 
@@ -246,10 +249,10 @@ footer .wrap { padding-block: 24px 40px; font-size: 14px; color: var(--muted); }
       <li><b>Print.</b> The AI edit appears on screen and prints as a keepsake.</li>
     </ol>
     <figure class="shots">
-      <div><img src="/img/strip-original.webp" alt="The original group photo" width="306" height="204" fetchpriority="high"><b>ORIGINAL</b></div>
-      <div><img src="/img/strip-pirati.webp" alt="The same photo in the Pirates theme" width="306" height="204"><b>PIRATES</b></div>
-      <div><img src="/img/strip-fantasy.webp" alt="The same photo in the Fantasy theme" width="306" height="204"><b>FANTASY</b></div>
-      <div><img src="/img/strip-anime.webp" alt="The same photo in the Anime theme" width="306" height="204"><b>ANIME</b></div>
+      <div><img src="/img/strip-original.webp?v=3" alt="The original group photo" width="306" height="204" fetchpriority="high"><b>ORIGINAL</b></div>
+      <div><img src="/img/strip-pirati.webp?v=2" alt="The same photo in the Pirates theme" width="306" height="204"><b>PIRATES</b></div>
+      <div><img src="/img/strip-fantasy.webp?v=2" alt="The same photo in the Fantasy theme" width="306" height="204"><b>FANTASY</b></div>
+      <div><img src="/img/strip-anime.webp?v=2" alt="The same photo in the Anime theme" width="306" height="204"><b>ANIME</b></div>
     </figure>
     <p>The booths run our own software with AI photo editing built in, setting us apart from a standard rental booth which requires physical props to set the mood. You can see real AI-edited examples on <a href="/">slikai.me</a>.</p>
   </section>
@@ -259,17 +262,22 @@ footer .wrap { padding-block: 24px 40px; font-size: 14px; color: var(--muted); }
     <p>We've developed a blueprint for two similar devices that cover different types of events.</p>
     <p>The <b>Photo Booth</b> is a human-sized standing booth made for larger events like weddings and business conferences.</p>
     <p>The <b>Photo Box</b> is a lightweight, portable device built to be easy to carry and set up. It's fully self-service and ideal for smaller events like birthday parties.</p>
-    <figure class="model">
-      <iframe src="/photo-box-3d" title="Photo Box 3D concept model. Drag to turn it." loading="lazy"></iframe>
-      <figcaption>Photo Box concept model. Drag to turn it.</figcaption>
-    </figure>
+    <div class="models">
+      <figure class="model">
+        <iframe src="/photo-booth-3d?still" title="Photo Booth 3D concept model. Drag to turn it." loading="lazy"></iframe>
+      </figure>
+      <figure class="model">
+        <iframe src="/photo-box-3d?still" title="Photo Box 3D concept model. Drag to turn it." loading="lazy"></iframe>
+      </figure>
+      <p class="hint">Drag to turn</p>
+    </div>
     <div class="tbl-wrap">
       <table class="compare">
         <thead><tr><th></th><th>Photo Booth</th><th>Photo Box</th></tr></thead>
         <tbody>
-          <tr><td>form</td><td>large: mirror-sized, human-height touchscreen</td><td>small, portable box</td></tr>
+          <tr><td>form</td><td>large: mirror-sized, human-height touchscreen</td><td>small, portable box, touchscreen</td></tr>
           <tr><td>best for</td><td>larger venues like weddings and conferences</td><td>birthdays and other events where a portable device is more practical</td></tr>
-          <tr><td>rental price (USD)</td><td>$400 per wedding and $3,000 per conference</td><td>$200 per event</td></tr>
+          <tr><td>rental price (USD)</td><td>$400 per wedding and $3,000 per conference</td><td>$150–400 per event</td></tr>
           <tr><td>hardware cost (USD)</td><td>$4,000</td><td>$3,000</td></tr>
           <tr><td>main parts</td><td>32-inch touchscreen, mini PC, Canon EOS R100, DNP QW410 printer, custom enclosure on a stand</td><td>24-inch touchscreen, mini PC, Canon EOS R100, DNP QW410 printer, portable smaller enclosure</td></tr>
         </tbody>
@@ -383,10 +391,11 @@ footer .wrap { padding-block: 24px 40px; font-size: 14px; color: var(--muted); }
     <p>Once the raise closes, we run the pilot in Q1 2027 aiming to break even. A successful Q1 break-even is what we pitch the follow-up raise on in Q2, as the wedding season starts.</p>
     <p>The raise funds Q1 setup; the Q2 wedding season clears break-even.</p>
     <ol class="timeline">
-      <li><span class="dot" aria-hidden="true">1</span><span class="when">Launch 15 Dec 2026</span><h3>Raise</h3><p>Luma livestream, launch on Backable. Gate: raise closes at the $20,000 minimum on Backable.</p></li>
-      <li><span class="dot" aria-hidden="true">2</span><span class="when">Q1 2027</span><h3>Build and launch</h3><p>Build 1 Booth and 2 Boxes, Booth software, 10 weddings, 50 birthdays</p></li>
-      <li><span class="dot" aria-hidden="true">3</span><span class="when">Q2 2027</span><h3>Wedding season</h3><p>20 weddings, 60 birthdays, 1 conference, about $23k revenue, follow-up raise of $100k to $150k</p></li>
-      <li><span class="dot" aria-hidden="true">4</span><span class="when">Q3 to Q4 2027</span><h3>Scale</h3><p>Peak wedding season, 3 to 5x return on hardware by year end</p></li>
+      <li><span class="dot" aria-hidden="true">1</span><span class="when">Dec 2026</span><h3>App prototype</h3><p>Theme choice, on-screen pose outline, AI edit and print, with a test version anyone can try.</p></li>
+      <li><span class="dot" aria-hidden="true">2</span><span class="when">Launch 15 Dec 2026</span><h3>Raise</h3><p>Luma livestream, launch on Backable. Gate: raise closes at the $20,000 minimum on Backable.</p></li>
+      <li><span class="dot" aria-hidden="true">3</span><span class="when">Q1 2027</span><h3>Build and launch</h3><p>First device prototype in January. Build 1 Booth and 2 Boxes, Booth software, 10 weddings, 50 birthdays</p></li>
+      <li><span class="dot" aria-hidden="true">4</span><span class="when">Q2 2027</span><h3>Wedding season</h3><p>20 weddings, 60 birthdays, 1 conference, about $23k revenue, follow-up raise of $100k to $150k</p></li>
+      <li><span class="dot" aria-hidden="true">5</span><span class="when">Q3 to Q4 2027</span><h3>Scale</h3><p>Peak wedding season, 3 to 5x return on hardware by year end</p></li>
     </ol>
   </section>
 
@@ -401,7 +410,9 @@ footer .wrap { padding-block: 24px 40px; font-size: 14px; color: var(--muted); }
           <tr><td>scaling may not stay cost-efficient without hiring more staff</td><td>The Photo Box is self-service and our logistics run on AI, so each new device adds little labour. Self-service models like BoxNow's parcel lockers show this can scale, and we use the same kind of logistics</td></tr>
           <tr><td>weddings are seasonal, mostly in Q2 and Q3</td><td>Photo Boxes serve birthdays, which happen all year, and Photo Booths also target business events and conferences, which run off-season too</td></tr>
           <tr><td>Booth software not built yet</td><td>Clickable prototype first with the AI step mocked, then the real AI edit; cameras, screens and printers are off-the-shelf.</td></tr>
-          <tr><td>No bookings yet</td><td>Outreach to engaged couples and venues starts before the devices are built; Q1 results are the proof for the follow-up raise.</td></tr>
+          <tr><td>Few bookings so far: 2 weddings booked for summer 2027</td><td>Outreach to engaged couples and venues starts before the devices are built; Q1 results are the proof for the follow-up raise.</td></tr>
+          <tr><td>Mixed feelings about AI photos</td><td>Guests choose the theme themselves, and the pilot shows us early how they take to the edits.</td></tr>
+          <tr><td>Second raise not guaranteed</td><td>This raise covers the pilot on its own. Without a second one, we grow more slowly by reinvesting revenue.</td></tr>
         </tbody>
       </table>
     </div>
