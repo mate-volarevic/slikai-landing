@@ -24,14 +24,14 @@ canvas { display: block; touch-action: pan-y; }
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
 <script>
-// Axes: x = width (left side at 0, print side at 577), y = height (bottom at 0, top at 345),
+// Axes: x = width (left side at 0, print side at 577), y = height (bottom at 0, top at 395),
 // z = depth (front at 0, back at -300).
-const W = 577, H = 345, D = 300, T = 3;
+// Since 2026-12-21 a plain block: the camera sits behind a 50 mm white band above the screen.
+const HS = 345, BAND = 50;
+const W = 577, H = HS + BAND, D = 300, T = 3;
 const SCREEN = { w: 531, h: 299 };
 const PROFILE = 20;
-const HOUSING = { w: 140, h: 95, d: 120 };
-const LENS = { cy: H + 45, r: 35 };
-const HANDLE = { w: 140, d: 45, depth: 35, cz: -D / 2 };
+const LENS = { cy: HS + BAND / 2, r: 15, hole: 18 };
 const SLOT = { len: 165, h: 15, cz: -161, cy: 93 };
 
 THREE.ColorManagement.legacyMode = false;
@@ -77,7 +77,7 @@ rim.position.set(-900, 900, -1300); scene.add(rim);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.ShadowMaterial({ opacity: 0.14 }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
-// White gloss panels, white lens housing, teal surround around the print slot
+// White gloss panels, white lens ring, teal surround around the print slot
 const gloss = m => Object.assign(m, { roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0.45 });
 const panelMat = gloss(new THREE.MeshPhysicalMaterial({ color: "#FFFFFF" }));
 const housingMat = gloss(new THREE.MeshPhysicalMaterial({ color: "#FFFFFF" }));
@@ -115,13 +115,8 @@ cuboid(0, W, 0, T, -D, 0, panelMat);
 cuboid(0, T, T, H - T, -D + T, 0, panelMat);
 cuboid(0, W, 0, H, -D, -D + T, panelMat);
 
-// Top, with the recessed carry handle
-{
-  const hx = (W - HANDLE.w) / 2, hz = HANDLE.cz - HANDLE.d / 2;
-  const top = plate([0, -D + T, W, D - T, 0.01], [[hx, hz, HANDLE.w, HANDLE.d, 12]], T, panelMat);
-  top.geometry.rotateX(Math.PI / 2); top.position.y = H; box.add(top);
-  cuboid(hx, hx + HANDLE.w, H - T - HANDLE.depth, H - T, hz, hz + HANDLE.d, darkMat, false);
-}
+// Top: plain and flat
+cuboid(0, W, H - T, H, -D + T, 0, panelMat);
 
 // Right side with the print slot
 {
@@ -136,7 +131,7 @@ cuboid(0, W, 0, H, -D, -D + T, panelMat);
 
 // Front: black aluminium frame around the screen
 {
-  const x0 = T, x1 = W - T, y0 = T, y1 = H - T, z0 = -PROFILE;
+  const x0 = T, x1 = W - T, y0 = T, y1 = HS, z0 = -PROFILE;
   cuboid(x0, x1, y1 - PROFILE, y1, z0, 0, blackFrameMat);
   cuboid(x0, x1, y0, y0 + PROFILE, z0, 0, blackFrameMat);
   cuboid(x0, x0 + PROFILE, y0 + PROFILE, y1 - PROFILE, z0, 0, blackFrameMat);
@@ -166,31 +161,21 @@ function screenTexture() {
 }
 const screenMat = new THREE.MeshPhysicalMaterial({ color: 0x000000, emissive: 0xffffff, emissiveIntensity: 1, roughness: 0.05, clearcoat: 0.6, clearcoatRoughness: 0.02 });
 const screen = new THREE.Mesh(new THREE.PlaneGeometry(SCREEN.w, SCREEN.h), screenMat);
-screen.position.set(W / 2, H / 2, -1.5); box.add(screen);
+screen.position.set(W / 2, (T + HS) / 2, -1.5); box.add(screen);
 
-// Lens housing on top, at the front edge, with the lens set back 12 mm
+// White band above the screen, with the camera behind a round opening in the middle
 {
-  const hx = (W - HOUSING.w) / 2;
-  const ex = W / 2, rx = 50, ry = 38;
-  const outline = sh => {
-    sh.moveTo(hx, H); sh.lineTo(hx + HOUSING.w, H); sh.lineTo(hx + HOUSING.w, H + HOUSING.h - 16);
-    sh.quadraticCurveTo(hx + HOUSING.w, H + HOUSING.h, hx + HOUSING.w - 16, H + HOUSING.h); sh.lineTo(hx + 16, H + HOUSING.h);
-    sh.quadraticCurveTo(hx, H + HOUSING.h, hx, H + HOUSING.h - 16); sh.lineTo(hx, H); return sh;
-  };
-  const s = outline(new THREE.Shape());
-  const front = outline(new THREE.Shape());
-  const hole = new THREE.Path(); hole.absellipse(ex, LENS.cy, rx, ry, 0, Math.PI * 2, true);
-  front.holes.push(hole);
-  const fp = new THREE.Mesh(new THREE.ExtrudeGeometry(front, { depth: 12, bevelEnabled: false, curveSegments: 48 }), housingMat);
-  fp.position.z = -12; fp.castShadow = true; box.add(fp);
-  const body = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: HOUSING.d - 12, bevelEnabled: false, curveSegments: 16 }), housingMat);
-  body.position.z = -HOUSING.d; body.castShadow = true; body.receiveShadow = true; box.add(body);
-  const back = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape().absellipse(ex, LENS.cy, rx, ry, 0, Math.PI * 2)), holeMat);
-  back.position.z = -11.9; box.add(back);
-  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(LENS.r, LENS.r, 6, 48), new THREE.MeshStandardMaterial({ color: "#111", roughness: 0.5, metalness: 0.3 }));
-  barrel.rotation.x = Math.PI / 2; barrel.position.set(ex, LENS.cy, -9); box.add(barrel);
-  const glass = new THREE.Mesh(new THREE.CircleGeometry(LENS.r - 7, 48), new THREE.MeshPhysicalMaterial({ color: "#0b1630", roughness: 0.02, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0 }));
-  glass.position.set(ex, LENS.cy, -5.9); box.add(glass);
+  const ex = W / 2, ey = LENS.cy;
+  const band = new THREE.Shape(); band.moveTo(T, HS); band.lineTo(W - T, HS); band.lineTo(W - T, H - T); band.lineTo(T, H - T); band.lineTo(T, HS);
+  const hole = new THREE.Path(); hole.absarc(ex, ey, LENS.hole, 0, Math.PI * 2, true); band.holes.push(hole);
+  const bandMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(band, { depth: T, bevelEnabled: false, curveSegments: 64 }), panelMat);
+  bandMesh.position.z = -T; bandMesh.castShadow = true; bandMesh.receiveShadow = true; box.add(bandMesh);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(LENS.hole, LENS.hole + 4, 64), housingMat); ring.position.set(ex, ey, 0.4); box.add(ring);
+  const backing = new THREE.Mesh(new THREE.CircleGeometry(LENS.hole, 64), holeMat); backing.position.set(ex, ey, -T - 0.5); box.add(backing);
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(LENS.r, LENS.r, 2, 48), new THREE.MeshStandardMaterial({ color: "#111", roughness: 0.5, metalness: 0.3 }));
+  barrel.rotation.x = Math.PI / 2; barrel.position.set(ex, ey, -T + 0.5); box.add(barrel);
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(LENS.r - 4, 48), new THREE.MeshPhysicalMaterial({ color: "#0b1630", roughness: 0.02, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0 }));
+  glass.position.set(ex, ey, -T + 1.6); box.add(glass);
 }
 
 // Back door: hinges, finger pull, cable hole

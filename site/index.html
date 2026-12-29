@@ -152,10 +152,10 @@ img { display: block; }
 .steps li:nth-child(4)::before { background: var(--card); box-shadow: inset 0 0 0 2px var(--brown); }
 .steps h3 { font-size: 19px; font-weight: 600; }
 .steps p { font-size: 15.5px; line-height: 1.45; }
-.offer { border-top: 1px solid var(--line); }
+.offer { background: var(--cream); }
 
 /* Before / after */
-.ba .wrap { padding-block: 24px 96px; display: flex; flex-direction: column; gap: 24px; }
+.ba .wrap { padding-block: 96px; display: flex; flex-direction: column; gap: 24px; }
 .ba p.sub { font-size: 19px; }
 .compare { position: relative; width: 100%; max-width: 980px; align-self: center; margin-top: 8px; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 28px; border: 10px solid var(--card); background: var(--film); box-shadow: var(--shadow-soft); user-select: none; --pos: 42%; }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -174,14 +174,18 @@ img { display: block; }
 .card .model { margin: auto 0 0; display: flex; flex-direction: column; gap: 8px; }
 .card .model iframe { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 20px; background: var(--card); }
 .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 28px; }
-.card { background: var(--paper); border-radius: 32px; padding: clamp(28px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px; box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
+.card { background: var(--paper); border-radius: 32px; padding: clamp(28px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px; box-shadow: inset 0 0 0 1px var(--sand); min-width: 0; }
 .pill { align-self: flex-start; color: var(--white); border-radius: 999px; padding: 5px 14px; font-weight: 600; font-size: 14px; }
 .pill.wed { background: var(--rust); }
 .pill.box { background: var(--teal); }
 .card h3 { font-family: var(--f-body); font-weight: 700; font-size: clamp(36px, 5vw, 46px); letter-spacing: -0.03em; line-height: 1.05; }
 .card p { font-size: 17px; }
 .card ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
-.price { padding-top: 8px; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; font-weight: 600; }
+.card .price { margin: 0; padding-top: 8px; display: flex; position: relative; align-items: baseline; justify-content: center; gap: 14px; color: var(--brown); }
+.price b { font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--rust); }
+.price s { font-size: 26px; font-weight: 600; line-height: 1; color: var(--muted); text-decoration-thickness: 2px; }
+.card .price-note { margin: -6px 0 0; text-align: center; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.price .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Events */
 .events .wrap { padding-block: 24px 104px; display: flex; flex-direction: column; gap: 40px; }
@@ -195,19 +199,19 @@ img { display: block; }
 .photo figcaption { font-family: var(--f-body); font-weight: 600; font-size: 22px; letter-spacing: -0.01em; text-align: center; }
 
 /* Contact */
-.contact { border-top: 1px solid var(--line); color: var(--espresso); }
+.contact { border-top: 1px solid var(--line); background: var(--cream); color: var(--espresso); }
 .contact .wrap { padding-block: 88px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 32px; }
 .contact .text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px; }
 .contact h2 { font-size: clamp(44px, 7vw, 68px); letter-spacing: -0.03em; line-height: 1; }
 .contact p { font-size: 19px; max-width: 40ch; }
 .contact .reach-note { flex: 1 0 100%; font-weight: 600; font-size: 17px; }
-/* Contact: one row of round icon buttons (e-mail opens the booking pop-up; X, Instagram, TikTok open the profiles). */
+/* Contact: one row of round icon buttons (WhatsApp, X, Instagram, TikTok; the "Check availability" button above them opens the booking pop-up). */
 .reach { flex: 0 0 auto; width: min(100%, 440px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; min-width: 0; }
 .reach .ico { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--brown); box-shadow: inset 0 0 0 2px var(--brown); text-decoration: none; transition: transform 120ms, background 120ms, color 120ms; }
 .reach .ico svg { width: 26px; height: 26px; }
 .reach .ico { box-shadow: none; }
-/* Brand colours: e-mail blue, X black, Instagram gradient, TikTok black with its cyan/red offsets. */
-.reach .ico.mail { background: #1A73E8; color: #fff; }
+/* Brand colours: WhatsApp green, X black, Instagram gradient, TikTok black with its cyan/red offsets. */
+.reach .ico.wa { background: #25D366; color: #fff; }
 .reach .ico.x { background: #000; color: #fff; }
 .reach .ico.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); color: #fff; }
 .reach .ico.tt { background: #000; color: #fff; }
@@ -215,7 +219,7 @@ img { display: block; }
 .reach .ico:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
 .reach .ico:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .reach .ico { transition: none; } .reach .ico:hover { transform: none; } }
-/* Booking calendar: a click on a day opens #datebook with the request written out */
+/* Booking calendar: a click on a day opens the booking pop-up with that date filled in */
 .cal { margin-top: 14px; width: min(100%, 440px); background: var(--sand); border-radius: 24px; padding: 18px; box-sizing: border-box; }
 .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .cal-title { font-family: var(--f-body); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
@@ -232,15 +236,16 @@ img { display: block; }
 /* Wide screens: the contact buttons start level with the top of the calendar */
 @media (min-width: 860px) {
   /* Two columns: heading, text and contact icons on the left, the calendar on the right (2026-12-11). */
-  .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); grid-template-rows: auto auto auto 1fr; column-gap: 64px; row-gap: 0; align-items: start; }
+  .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); grid-template-rows: auto auto auto auto 1fr; column-gap: 64px; row-gap: 0; align-items: start; }
   .contact .text { display: contents; }
   .contact .text h2 { grid-column: 1; grid-row: 1; }
   .contact .text > p { grid-column: 1; grid-row: 2; margin-top: 14px; }
-  .contact .cal { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
-  .contact .reach-note { grid-column: 1; grid-row: 3; margin-top: 36px; }
-  .contact .reach { grid-column: 1; grid-row: 4; margin-top: 14px; width: auto; justify-content: flex-start; }
+  .contact .cal { grid-column: 2; grid-row: 1 / span 5; margin-top: 0; }
+  .contact .check { grid-column: 1; grid-row: 3; margin-top: 28px; justify-self: start; }
+  .contact .reach-note { grid-column: 1; grid-row: 4; margin-top: 36px; }
+  .contact .reach { grid-column: 1; grid-row: 5; margin-top: 14px; width: auto; justify-content: flex-start; }
 }
-.datebook .msg { background: var(--card); border-radius: 18px; padding: 14px 16px; font-size: 16px; line-height: 1.45; }
+
 .film2 { display: none; }
 
 /* Booking pop-up */
@@ -260,17 +265,16 @@ img { display: block; }
 .booking .send:hover { background: var(--rust); }
 .booking .alt { font-size: 14px; color: var(--muted); text-align: center; }
 .booking .alt b { color: var(--espresso); }
-.booking .copy { font: inherit; font-weight: 600; font-size: 13px; border: 0; border-radius: 999px; padding: 3px 10px; margin-left: 4px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--espresso); cursor: pointer; }
-.booking .after { background: var(--card); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; text-align: center; font-size: 15px; font-weight: 600; }
-.booking .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.booking .way { font: inherit; font-size: 15px; font-weight: 600; border: 0; border-radius: 999px; padding: 10px 12px; background: var(--paper); color: var(--brown); box-shadow: inset 0 0 0 2px var(--brown); text-decoration: none; text-align: center; cursor: pointer; }
-.booking .way:hover { background: var(--brown); color: var(--cream); }
+.booking .send:disabled { opacity: .6; cursor: default; }
+.booking .err a { color: inherit; }
+.booking .after { background: var(--card); border-radius: 18px; padding: 16px; text-align: center; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.booking .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.booking [hidden] { display: none; }
 .booking .x { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border: 0; border-radius: 999px; background: var(--card); color: var(--espresso); font-size: 26px; line-height: 1; cursor: pointer; }
 @media (max-width: 520px) {
   .booking form { padding: 22px 18px; gap: 12px; }
   .booking .row { flex-direction: column; gap: 12px; }
   .booking h2 { font-size: 28px; }
-  .booking .way { padding: 10px 6px; font-size: 14px; }
   /* Before/after slider on phones: smaller corner labels and handle. */
   .compare .lbl { top: 10px; padding: 4px 10px; font-size: 12px; }
   .compare .lbl.l { left: 10px; }
@@ -278,7 +282,7 @@ img { display: block; }
   .compare .knob { left: calc(var(--pos) - 20px); width: 40px; height: 40px; margin-top: -20px; border-width: 2px; }
   .compare .knob svg { width: 18px; height: 18px; }
 }
-footer { border-top: 1px solid var(--line); color: var(--muted); padding: 24px 24px 40px; text-align: center; font-size: 14px; }
+footer { background: var(--sage); color: var(--espresso); padding: 28px 24px; text-align: center; font-size: 14px; }
 
 /* Language swap without layout shift: in the menu and the hero, both languages sit in one grid cell
    and the inactive one is only made invisible, so each element keeps the size of its longer language. */
@@ -302,7 +306,7 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { disp
   .logo { font-size: 30px; }
   .hero { padding-block: 32px 72px; gap: 48px; }
   .btn.primary, .btn.ghost { width: 100%; }
-  .ba .wrap { padding-block: 24px 64px; }
+  .ba .wrap { padding-block: 64px; }
   .offer .wrap { padding-block: 64px 72px; }
   .events .wrap { padding-bottom: 80px; }
   .contact .wrap { padding-block: 64px; }
@@ -374,21 +378,23 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { disp
           <span class="pill wed"><span class="hr">Za vjenčanja</span><span class="en">For weddings</span></span>
           <h3>Photo Booth</h3>
           <p><span class="hr">Premium booth veličine osobe s ekranom poput ogledala. Savršen za sve veće proslave.</span><span class="en">A premium, person-sized booth with a mirror-like screen. Perfect for all larger celebrations.</span></p>
-          <!-- TODO: add the EUR rental price here once Mate confirms it (USD figures stay out of customer pricing). -->
           <figure class="model">
             <iframe src="/photo-booth-3d?still" title="Photo Booth, 3D konceptni model / 3D concept model" loading="lazy"></iframe>
           </figure>
-          <div class="price"><a class="btn dark" href="#kontakt"><span class="hr">Zatražite ponudu</span><span class="en">Get a quote</span></a></div>
+          <p class="price"><s><span class="sr"><span class="hr">Redovna cijena</span><span class="en">Regular price</span> </span><span class="hr">400 €</span><span class="en">€400</span></s> <b><span class="sr"><span class="hr">Akcijska cijena</span><span class="en">Discounted price</span> </span><span class="hr">300 €</span><span class="en">€300</span></b></p>
+          <p class="price-note"><span class="hr">Osnovni paket: trajanje 3 sata, 100 fotografija.</span><span class="en">Base package: 3 hours, 100 photos.</span></p>
+          <p class="price-note"><span class="hr">Snižena cijena vrijedi za narudžbe do 31.01.2027.<br>Uključeni PDV, materijal i dostava.</span><span class="en">Discounted price valid for orders until 31 January 2027.<br>VAT, materials and delivery included.</span></p>
         </article>
         <article class="card">
           <span class="pill box"><span class="hr">Rođendani i ostalo</span><span class="en">Birthdays and more</span></span>
           <h3>Photo Box</h3>
           <p><span class="hr">Prenosiva kutija s ekranom poput ogledala. Dizajnirana za manje prostore i događaje.</span><span class="en">A portable box with a mirror-like screen. Designed for smaller venues and events.</span></p>
-          <!-- TODO: add the EUR rental price here once Mate confirms it. -->
           <figure class="model">
             <iframe src="/photo-box-3d?still" title="Photo Box, 3D konceptni model / 3D concept model" loading="lazy"></iframe>
           </figure>
-          <div class="price"><a class="btn dark" href="#kontakt"><span class="hr">Zatražite ponudu</span><span class="en">Get a quote</span></a></div>
+          <p class="price"><s><span class="sr"><span class="hr">Redovna cijena</span><span class="en">Regular price</span> </span><span class="hr">250 €</span><span class="en">€250</span></s> <b><span class="sr"><span class="hr">Akcijska cijena</span><span class="en">Discounted price</span> </span><span class="hr">150 €</span><span class="en">€150</span></b></p>
+          <p class="price-note"><span class="hr">Osnovni paket: trajanje 3 sata, 100 fotografija.</span><span class="en">Base package: 3 hours, 100 photos.</span></p>
+          <p class="price-note"><span class="hr">Snižena cijena vrijedi za narudžbe do 31.01.2027.<br>Uključeni PDV, materijal i dostava.</span><span class="en">Discounted price valid for orders until 31 January 2027.<br>VAT, materials and delivery included.</span></p>
         </article>
       </div>
     </div>
@@ -436,24 +442,29 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { disp
         <div class="cal-grid" id="cal-grid"></div>
       </div>
     </div>
+    <a class="btn primary check" href="mailto:info@slikai.me" data-booking><span class="hr">Provjerite dostupnost</span><span class="en">Check availability</span></a>
     <p class="reach-note"><span class="hr">Ili nam se javite izravno:</span><span class="en">Or get in touch directly:</span></p>
     <div class="reach">
-      <a class="ico mail" href="mailto:info@slikai.me" data-booking aria-label="E-mail: info@slikai.me" title="info@slikai.me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></svg></a>
+      <a class="ico wa" href="https://wa.me/385916196421" target="_blank" rel="noopener" aria-label="WhatsApp: +385 91 6196 421" title="WhatsApp: +385 91 6196 421"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
       <a class="ico x" href="https://x.com/slikaime" target="_blank" rel="noopener" aria-label="X: @slikaime" title="X: @slikaime"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
       <a class="ico ig" href="https://www.instagram.com/slikai_me/" target="_blank" rel="noopener" aria-label="Instagram: @slikai_me" title="Instagram: @slikai_me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
       <a class="ico tt" href="https://www.tiktok.com/@slikaime" target="_blank" rel="noopener" aria-label="TikTok: @slikaime" title="TikTok: @slikaime"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25F4EE" transform="translate(-0.9 -0.9)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#FE2C55" transform="translate(0.9 0.9)"/><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
     </div>
   </div>
 </section>
-<!-- Booking request pop-up. "Send" writes the request into the visitor's own email app (mailto),
-     so nothing is sent from the site. Without JavaScript the address stays a plain mailto link. -->
+<!-- Booking request pop-up, opened by "Check availability" and by a day in the calendar (with that date filled in). It posts to /api/booking (worker/index.js),
+     which emails the request to info@slikai.me with the visitor's address as Reply-To.
+     Without JavaScript the button is a plain mailto link. The "website" field is a trap for spam bots. -->
 <dialog id="booking" class="booking" aria-labelledby="booking-title">
   <form id="booking-form" method="dialog" novalidate>
     <button type="button" class="x" data-close aria-label="Zatvori / Close">×</button>
     <h2 id="booking-title"><span class="hr">Upit za najam</span><span class="en">Booking request</span></h2>
     <p class="lead-in"><span class="hr">Ispunite što znate, a mi ćemo vam se javiti s ponudom.</span><span class="en">Fill in what you know and we will get back to you with an offer.</span></p>
     <label><span class="lbl"><span class="hr">Ime i prezime</span><span class="en">Your name</span></span>
-      <input name="name" autocomplete="name"></label>
+      <input name="name" autocomplete="name" maxlength="100"></label>
+    <label><span class="lbl"><span class="hr">Vaša e-mail adresa</span><span class="en">Your email address</span> *</span>
+      <input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required></label>
+    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="row">
       <label><span class="lbl"><span class="hr">Vrsta događaja</span><span class="en">Type of event</span> *</span>
         <select name="event" required>
@@ -468,7 +479,7 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { disp
     </div>
     <div class="row">
       <label><span class="lbl"><span class="hr">Mjesto</span><span class="en">Place</span></span>
-        <input name="place" data-hr="npr. Split" data-en="e.g. Split" placeholder="npr. Split"></label>
+        <input name="place" maxlength="120" data-hr="npr. Split" data-en="e.g. Split" placeholder="npr. Split"></label>
       <label><span class="lbl"><span class="hr">Uređaj</span><span class="en">Device</span></span>
         <select name="device">
           <option value="" data-hr="Nisam siguran/na" data-en="Not sure yet">Nisam siguran/na</option>
@@ -477,36 +488,13 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { disp
         </select></label>
     </div>
     <label><span class="lbl"><span class="hr">Poruka</span><span class="en">Message</span></span>
-      <textarea name="note" rows="3" data-hr="Broj gostiju, vrijeme, pitanja…" data-en="Number of guests, time, questions…" placeholder="Broj gostiju, vrijeme, pitanja…"></textarea></label>
-    <p class="err" id="booking-err" hidden><span class="hr">Odaberite vrstu događaja.</span><span class="en">Please choose the type of event.</span></p>
+      <textarea name="note" maxlength="2000" rows="3" data-hr="Broj gostiju, vrijeme, pitanja…" data-en="Number of guests, time, questions…" placeholder="Broj gostiju, vrijeme, pitanja…"></textarea></label>
+    <p class="err" data-err="event" role="alert" hidden><span class="hr">Odaberite vrstu događaja.</span><span class="en">Please choose the type of event.</span></p>
+    <p class="err" data-err="email" role="alert" hidden><span class="hr">Upišite ispravnu e-mail adresu.</span><span class="en">Please enter a valid email address.</span></p>
+    <p class="err" data-err="send" role="alert" hidden><span class="hr">Slanje nije uspjelo. Pokušajte ponovno ili nam pišite na</span><span class="en">Sending failed. Please try again or write to us at</span> <a href="mailto:info@slikai.me">info@slikai.me</a>.</p>
     <button type="submit" class="send"><span class="hr">Pošaljite upit</span><span class="en">Send request</span></button>
-    <div class="after" id="booking-after" hidden>
-      <p><span class="hr">Upit je spreman. Pošaljite ga preko:</span><span class="en">Your request is ready. Send it with:</span></p>
-      <div class="ways">
-        <a class="way" id="via-gmail" target="_blank" rel="noopener">Gmail</a>
-        <a class="way" id="via-outlook" target="_blank" rel="noopener">Outlook</a>
-        <a class="way" id="via-app"><span class="hr">Aplikacija za e-mail</span><span class="en">Email app</span></a>
-        <button type="button" class="way" id="copy-req"><span class="hr">Kopirajte upit</span><span class="en">Copy request</span></button>
-      </div>
-    </div>
-    <p class="alt"><span class="hr">Ili nam pišite izravno na</span><span class="en">Or write to us directly at</span> <b>info@slikai.me</b> <button type="button" class="copy" data-copy><span class="hr">Kopirajte</span><span class="en">Copy</span></button></p>
-  </form>
-</dialog>
-<!-- Date pop-up from the calendar: the request for that date, sent through the visitor's own email. -->
-<dialog id="datebook" class="booking datebook" aria-labelledby="datebook-title">
-  <form method="dialog">
-    <button type="button" class="x" data-close aria-label="Zatvori / Close">×</button>
-    <h2 id="datebook-title"><span class="hr">Rezervacija</span><span class="en">Booking</span></h2>
-    <p class="msg" id="datebook-msg"></p>
-    <div class="after">
-      <p><span class="hr">Pošaljite na info@slikai.me preko:</span><span class="en">Send it to info@slikai.me with:</span></p>
-      <div class="ways">
-        <a class="way" id="date-gmail" target="_blank" rel="noopener">Gmail</a>
-        <a class="way" id="date-outlook" target="_blank" rel="noopener">Outlook</a>
-        <a class="way" id="date-app"><span class="hr">Aplikacija za e-mail</span><span class="en">Email app</span></a>
-        <button type="button" class="way" id="date-copy"><span class="hr">Kopirajte poruku</span><span class="en">Copy message</span></button>
-      </div>
-    </div>
+    <p class="after" role="status" tabindex="-1" hidden><span class="hr">Hvala, upit je poslan. Odgovorit ćemo vam na</span><span class="en">Thank you, your request has been sent. We will reply to</span> <span data-sent-to></span>.</p>
+    <p class="alt"><span class="hr">Ili nam pišite izravno na</span><span class="en">Or write to us directly at</span> <b>info@slikai.me</b></p>
   </form>
 </dialog>
 <div class="film2" aria-hidden="true"></div>
@@ -580,73 +568,54 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { disp
     upd();
   }
 
-  // Booking pop-up: collects the details, then opens the visitor's email app with the request written out.
+  // Booking form: check the fields, post them to /api/booking and show the result in the pop-up.
+  var showErr = function (f, name) {
+    var all = f.querySelectorAll("[data-err]");
+    for (var i = 0; i < all.length; i++) all[i].hidden = all[i].dataset.err !== name;
+  };
+  var resetForm = function (f) {
+    f.reset(); showErr(f, "");
+    f.querySelector(".send").hidden = false; f.querySelector(".send").disabled = false;
+    f.querySelector(".after").hidden = true;
+  };
+  var sendForm = function (f) {
+    var el = f.elements, btn = f.querySelector(".send"), done = f.querySelector(".after");
+    if (btn.disabled || btn.hidden) return;
+    el.email.value = el.email.value.trim();
+    if (el.event && !el.event.value) { showErr(f, "event"); el.event.focus(); return; }
+    if (!el.email.value || !el.email.checkValidity()) { showErr(f, "email"); el.email.focus(); return; }
+    showErr(f, ""); btn.disabled = true;
+    var data = { lang: root.lang === "en" ? "en" : "hr" };
+    for (var i = 0; i < el.length; i++) if (el[i].name) data[el[i].name] = el[i].value;
+    fetch("/api/booking", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        f.querySelector("[data-sent-to]").textContent = data.email;
+        btn.hidden = true; done.hidden = false; done.focus();
+      })
+      .catch(function () { btn.disabled = false; showErr(f, "send"); });
+  };
+
+  // Booking pop-up, opened by the "Check availability" button.
   var dlg = document.getElementById("booking");
   if (dlg && typeof dlg.showModal === "function") {
     var form = document.getElementById("booking-form");
-    var err = document.getElementById("booking-err");
     var opener = null;
     var dateIn = form.elements.date;
     dateIn.min = new Date().toISOString().slice(0, 10);
     var links = document.querySelectorAll("[data-booking]");
     for (var b = 0; b < links.length; b++) links[b].addEventListener("click", function (e) {
-      e.preventDefault(); opener = this; err.hidden = true; after.hidden = true; dlg.showModal();
+      e.preventDefault(); opener = this; resetForm(form); dlg.showModal();
     });
     dlg.addEventListener("close", function () { if (opener) opener.focus(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });   // click outside the card
     dlg.querySelector("[data-close]").addEventListener("click", function () { dlg.close(); });
-    dlg.querySelector("[data-copy]").addEventListener("click", function () {
-      var btn = this, en = root.lang === "en";
-      var done = function () { btn.textContent = en ? "Copied" : "Kopirano"; };
-      if (navigator.clipboard) navigator.clipboard.writeText("info@slikai.me").then(done, function () {}); else done();
-    });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var f = form.elements, en = root.lang === "en";
-      if (!f.event.value) { err.hidden = false; f.event.focus(); return; }
-      err.hidden = true;
-      var opt = function (s) { return s.value ? s.options[s.selectedIndex].text : ""; };
-      var date = "";
-      if (f.date.value) {
-        var p = f.date.value.split("-");
-        date = en ? new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
-                  : +p[2] + ". " + +p[1] + ". " + p[0] + ".";
-      }
-      var event = opt(f.event), device = opt(f.device);
-      var L = en
-        ? { subj: "Booking request", hi: "Hello,", ask: "I would like to ask about renting a Slikai photo booth.", ev: "Event", dt: "Date", pl: "Place", dv: "Device", nt: "Message", tbd: "not set yet", bye: "Kind regards," }
-        : { subj: "Upit za najam", hi: "Pozdrav,", ask: "Zanima me najam Slikai photo bootha.", ev: "Događaj", dt: "Datum", pl: "Mjesto", dv: "Uređaj", nt: "Poruka", tbd: "još nije određen", bye: "Lijep pozdrav," };
-      var lines = [L.hi, "", L.ask, "", L.ev + ": " + event, L.dt + ": " + (date || L.tbd)];
-      if (f.place.value.trim()) lines.push(L.pl + ": " + f.place.value.trim());
-      if (device) lines.push(L.dv + ": " + device);
-      if (f.note.value.trim()) lines.push("", L.nt + ":", f.note.value.trim());
-      lines.push("", L.bye, f.name.value.trim());
-      var subject = L.subj + ": " + event + (date ? ", " + date : "");
-      var body = lines.join("\r\n"), s = encodeURIComponent(subject), bd = encodeURIComponent(body);
-      // The visitor picks how to send: Gmail or Outlook on the web, their email app (mailto, which does
-      // nothing on computers with no email app set up), or copying the text.
-      document.getElementById("via-gmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=info@slikai.me&su=" + s + "&body=" + bd;
-      document.getElementById("via-outlook").href = "https://outlook.live.com/mail/0/deeplink/compose?to=info@slikai.me&subject=" + s + "&body=" + bd;
-      reqText = subject + "\r\n\r\n" + body;
-      document.getElementById("via-app").href = "mailto:info@slikai.me?subject=" + s + "&body=" + bd;
-      after.hidden = false;
-      after.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      document.getElementById("via-gmail").focus({ preventScroll: true });
-    });
-    var after = document.getElementById("booking-after"), reqText = "";
-    form.addEventListener("input", function () { after.hidden = true; });   // details changed: press Send again
-    document.getElementById("copy-req").addEventListener("click", function () {
-      var btn = this, en = root.lang === "en";
-      var done = function () { btn.textContent = en ? "Copied" : "Kopirano"; };
-      if (navigator.clipboard) navigator.clipboard.writeText(reqText).then(done, function () {});
-    });
-    var langBtns = document.querySelectorAll(".lang button");
-    for (var q = 0; q < langBtns.length; q++) langBtns[q].addEventListener("click", function () { after.hidden = true; });
+    form.addEventListener("submit", function (e) { e.preventDefault(); sendForm(form); });
   }
 
-  // Booking calendar: pick a day, then send "Pozdrav, zanima me rezervacija na ovaj datum: <date>" to info@slikai.me.
-  var cal = document.getElementById("cal"), dbk = document.getElementById("datebook");
-  if (cal && dbk && typeof dbk.showModal === "function") {
+  // Booking calendar: pick a day, and the booking pop-up opens with that date filled in.
+  var cal = document.getElementById("cal");
+  if (cal && dlg && typeof dlg.showModal === "function") {
     var MONTHS = {
       hr: ["siječanj", "veljača", "ožujak", "travanj", "svibanj", "lipanj", "srpanj", "kolovoz", "rujan", "listopad", "studeni", "prosinac"],
       en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -655,7 +624,7 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { disp
     var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var first = new Date(today.getFullYear(), today.getMonth(), 1), shown = new Date(first), MAX_AHEAD = 24;
     var grid = document.getElementById("cal-grid"), title = document.getElementById("cal-title");
-    var navs = cal.querySelectorAll(".cal-nav"), dbkText = "", dbkOpener = null;
+    var navs = cal.querySelectorAll(".cal-nav");
     var lang = function () { return root.lang === "en" ? "en" : "hr"; };
     var fmt = function (d) {
       return lang() === "en" ? d.getDate() + " " + MONTHS.en[d.getMonth()] + " " + d.getFullYear()
@@ -685,32 +654,17 @@ html[lang="en"] :is(.nav a.link, .hero .btn, .hero h1, .hero .lead) > .hr { disp
     grid.addEventListener("click", function (e) {
       var b = e.target.closest(".cal-day");
       if (!b || b.disabled) return;
-      var p = b.dataset.d.split("-"), date = fmt(new Date(+p[0], +p[1] - 1, +p[2])), en = lang() === "en";
-      var subject = (en ? "Booking: " : "Rezervacija: ") + date;
-      var body = (en ? "Hello, I'm interested in booking this date: " : "Pozdrav, zanima me rezervacija na ovaj datum: ") + date;
-      var s = encodeURIComponent(subject), bd = encodeURIComponent(body);
-      document.getElementById("datebook-msg").textContent = body;
-      document.getElementById("date-gmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=info@slikai.me&su=" + s + "&body=" + bd;
-      document.getElementById("date-outlook").href = "https://outlook.live.com/mail/0/deeplink/compose?to=info@slikai.me&subject=" + s + "&body=" + bd;
-      document.getElementById("date-app").href = "mailto:info@slikai.me?subject=" + s + "&body=" + bd;
-      var cp = document.getElementById("date-copy");
-      cp.innerHTML = '<span class="hr">Kopirajte poruku</span><span class="en">Copy message</span>';
-      dbkText = body; dbkOpener = b;
-      dbk.showModal();
-      document.getElementById("date-gmail").focus({ preventScroll: true });
+      var p = b.dataset.d.split("-");
+      resetForm(form);
+      form.elements.date.value = p[0] + "-" + ("0" + p[1]).slice(-2) + "-" + ("0" + p[2]).slice(-2);
+      opener = b;
+      dlg.showModal();
     });
     for (var n = 0; n < navs.length; n++) navs[n].addEventListener("click", function () {
       shown = new Date(shown.getFullYear(), shown.getMonth() + +this.dataset.step, 1); render();
     });
-    dbk.querySelector("[data-close]").addEventListener("click", function () { dbk.close(); });
-    dbk.addEventListener("click", function (e) { if (e.target === dbk) dbk.close(); });
-    dbk.addEventListener("close", function () { if (dbkOpener && dbkOpener.isConnected) dbkOpener.focus(); });
-    document.getElementById("date-copy").addEventListener("click", function () {
-      var btn = this, en = lang() === "en";
-      if (navigator.clipboard) navigator.clipboard.writeText("info@slikai.me\r\n\r\n" + dbkText).then(function () { btn.textContent = en ? "Copied" : "Kopirano"; }, function () {});
-    });
     var lb = document.querySelectorAll(".lang button");
-    for (var r = 0; r < lb.length; r++) lb[r].addEventListener("click", function () { render(); if (dbk.open) dbk.close(); });
+    for (var r = 0; r < lb.length; r++) lb[r].addEventListener("click", function () { render(); });
     render();
     cal.hidden = false;
   }

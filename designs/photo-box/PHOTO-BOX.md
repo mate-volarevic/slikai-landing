@@ -1,5 +1,7 @@
 # Slikai Photo Box: working spec
 
+> **Changed 2026-12-21: plain box, camera in the front.** The lens housing on top and the handle recess are gone, so the box is a plain block. The camera now sits behind a round opening in a **50 mm white band across the top of A**, above the screen. The box is 50 mm taller to make room for it (the lens is drawn smaller than the real one, about 30 mm across): about **577 × 395 × 300 mm**. The 3D viewer and the share pack follow this. The 2D drawing, `sides.png` and the 32 renders in `renders/` still show the old shape, and the notes below about the lens housing and handle are kept for history.
+
 ![The box with each side lettered](sides.png)
 
 ## Sides

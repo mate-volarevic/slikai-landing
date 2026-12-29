@@ -10,6 +10,9 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
+  // Booking requests from the home page. This binding can only send to info@slikai.me.
+  "send_email": [{ "name": "EMAIL", "destination_address": "info@slikai.me" }],
+  "ratelimits": [{ "name": "BOOKING_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
   "routes": [
     { "pattern": "slikai.me", "custom_domain": true },
     { "pattern": "www.slikai.me", "custom_domain": true }

@@ -35,7 +35,7 @@ A small, portable box for smaller venues and events where a lighter device is mo
 
 - **Photo Box and Photo Booth:** all of Croatia, delivered to the customer's address.
 
-Price: per event, on request.
+Discounted prices, valid for orders until 31 January 2027: Photo Booth €300 (regular €400), Photo Box €150 (regular €250). Base package: 3 hours, 100 photos. VAT, materials and delivery included.
 
 ## For every celebration
 
@@ -46,6 +46,7 @@ Weddings, birthdays and other events.
 Send us your date and the type of event, and we will get back to you with an offer.
 
 - Email: [info@slikai.me](mailto:info@slikai.me)
+- WhatsApp: [+385 91 6196 421](https://wa.me/385916196421)
 - X: [@slikaime](https://x.com/slikaime)
 - Instagram: [@slikai_me](https://www.instagram.com/slikai_me/)
 - TikTok: [@slikaime](https://www.tiktok.com/@slikaime)
